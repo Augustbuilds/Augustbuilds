@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/calendar.svg" width="100%" alt="An animated tear-off calendar: one page flips each day while a month grid fills in, next to a rotating globe marking India." />
+  <img src="./assets/calendar-today.svg" width="100%" alt="A calendar showing the date in India and the month so far, next to a rotating globe marking India." />
 </p>
 
 <p align="center">

@@ -4,81 +4,49 @@ os.makedirs(OUT, exist_ok=True)
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
-# ---------------- 1. animated calendar header ----------------
+# ---------------- 1. calendar header (static: shows today's date in India) ----------------
+# No flip animation. Rerun this script to move the calendar to the current date (IST).
+import calendar, datetime
 W, H = 900, 300
-CYCLE = 14.0  # plays once on load: flips Dec 1 to 7, then stays on the last page
-days = list(range(1, 8))  # tear-off pages 1..7
-step = CYCLE / len(days)
-css = [f"""
-text{{font-family:{SANS}}}
-.mono{{font-family:{FONT}}}
-.page{{transform-box:fill-box;transform-origin:50% 0%}}
-.cell{{fill:#1b2233}}
-.glow{{animation:pulse 2.4s ease-in-out infinite}}
-@keyframes pulse{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
-@keyframes drift{{from{{transform:translateX(0)}}to{{transform:translateX(-450px)}}}}
-.drift{{animation:drift 40s linear infinite}}
-@keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
-.blink{{animation:blink 1.1s step-end infinite}}
-"""]
-# page flip keyframes: page i stays until t_i, flips up over 0.7s, gone, then fades back at cycle end
-for i in range(len(days)):
-    t0 = (i + 1) * step / CYCLE * 100
-    if i == len(days) - 1:
-        css.append(f".p{i}{{}}")
-        continue
-    t1 = min(t0 + 0.7 / CYCLE * 100, 99)
-    css.append(f"@keyframes f{i}{{0%,{t0:.2f}%{{transform:rotateX(0) scaleY(1);opacity:1}}"
-               f"{t1:.2f}%{{transform:scaleY(-.15) translateY(-30px);opacity:0}}"
-               f"100%{{transform:scaleY(-.15) translateY(-30px);opacity:0}}}}"
-               f".p{i}{{animation:f{i} {CYCLE}s cubic-bezier(.6,0,.4,1) 1 forwards}}")
-# grid cells light in sync with the page being shown: cell for day d lights at its slot and stays lit
-for i in range(len(days)):
-    t0 = i * step / CYCLE * 100
-    css.append(f"@keyframes c{i}{{0%,{max(t0-0.01,0):.2f}%{{fill:#1b2233}}{t0+1:.2f}%{{fill:#ff7a45}}"
-               f"{min(t0+step/CYCLE*100,99):.2f}%{{fill:#ffb347}}100%{{fill:{'#ff7a45' if i == len(days)-1 else '#3a8f6a'}}}}}"
-               f".c{i}{{animation:c{i} {CYCLE}s ease-out 1 forwards}}")
-
-svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="An animated tear-off calendar: one page flips each day while a month grid fills in.">',
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+today = datetime.datetime.now(IST).date()
+if os.environ.get("CAL_DATE"):
+    today = datetime.date.fromisoformat(os.environ["CAL_DATE"])
+MON = today.strftime("%b").upper()
+WD = today.strftime("%a").upper()
+css = [f"text{{font-family:{SANS}}}.mono{{font-family:{FONT}}}"]
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Calendar showing {today.strftime("%A %d %B %Y")} in India, next to a rotating globe.">',
        f'<style>{"".join(css)}</style>',
        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#141b2d"/></linearGradient>',
        '<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2553a"/></linearGradient>',
        '<clipPath id="r"><rect width="900" height="300" rx="18"/></clipPath></defs>',
        '<g clip-path="url(#r)"><rect width="900" height="300" fill="url(#bg)"/>']
-# drifting faint date ribbon in background
-rib = " ".join(f"{d:02d}" for d in range(1, 32)) * 2
-svg.append(f'<g class="drift" opacity=".05"><text x="0" y="292" class="mono" font-size="30" fill="#fff" letter-spacing="6">{rib}</text></g>')
+ndays = calendar.monthrange(today.year, today.month)[1]
+rib = " ".join(f"{d:02d}" for d in range(1, ndays + 1))
+svg.append(f'<text x="0" y="292" class="mono" font-size="30" fill="#fff" opacity=".05" letter-spacing="6">{rib}</text>')
 # tear-off calendar block
 cx, cy, cw, ch = 60, 50, 190, 190
 svg.append(f'<rect x="{cx+6}" y="{cy+10}" width="{cw}" height="{ch}" rx="14" fill="#000" opacity=".35"/>')
 for k in range(3, 0, -1):  # paper stack edges
     svg.append(f'<rect x="{cx}" y="{cy+k*3}" width="{cw}" height="{ch}" rx="14" fill="#d9dde5" opacity="{0.25+0.2*(3-k)}"/>')
-wd = ["TUE", "WED", "THU", "FRI", "SAT", "SUN", "MON"]  # Dec 2026 starts on a Tuesday
-for i in reversed(range(len(days))):
-    d = days[i]
-    svg.append(f'<g class="page p{i}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="#f6f7fb"/>'
-               f'<path d="M{cx} {cy+14}a14 14 0 0 1 14-14h{cw-28}a14 14 0 0 1 14 14v34h-{cw}z" fill="url(#hdr)"/>'
-               f'<text x="{cx+cw/2}" y="{cy+32}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" letter-spacing="4">DEC</text>'
-               f'<text x="{cx+cw/2}" y="{cy+138}" text-anchor="middle" font-size="84" font-weight="800" fill="#141b2d">{d:02d}</text>'
-               f'<text x="{cx+cw/2}" y="{cy+170}" text-anchor="middle" class="mono" font-size="13" fill="#7b8499" letter-spacing="3">{wd[i]}</text></g>')
-# rings
+svg.append(f'<g><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="#f6f7fb"/>'
+           f'<path d="M{cx} {cy+14}a14 14 0 0 1 14-14h{cw-28}a14 14 0 0 1 14 14v34h-{cw}z" fill="url(#hdr)"/>'
+           f'<text x="{cx+cw/2}" y="{cy+32}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" letter-spacing="4">{MON} {today.year}</text>'
+           f'<text x="{cx+cw/2}" y="{cy+138}" text-anchor="middle" font-size="84" font-weight="800" fill="#141b2d">{today.day:02d}</text>'
+           f'<text x="{cx+cw/2}" y="{cy+170}" text-anchor="middle" class="mono" font-size="13" fill="#7b8499" letter-spacing="3">{WD}</text></g>')
 for rx in (cx+50, cx+cw-50):
     svg.append(f'<rect x="{rx-5}" y="{cy-12}" width="10" height="26" rx="5" fill="#9aa3b5"/>')
-# title
 svg.append(f'<text x="300" y="66" font-size="30" font-weight="800" fill="#f0f3f8">Hi, I\'m August<tspan fill="#ff7a45">.</tspan></text>')
 svg.append(f'<text x="300" y="92" font-size="15" fill="#9aa7bd">Founder of innoCrafted · building from India, one page a day</text>')
-# month grid
-gx, gy, s, gap = 300, 132, 22, 6
+# month grid: past days green, today orange, future dark
+gx, gy, s, gap = 300, 128, 20, 5
 for c, lbl in enumerate("MTWTFSS"):
     svg.append(f'<text x="{gx+c*(s+gap)+s/2}" y="{gy-6}" text-anchor="middle" class="mono" font-size="10" fill="#5d6880">{lbl}</text>')
-# Dec 2026 starts on Tuesday (col 1)
-start = 1
-for d in range(1, 32):
-    idx = start + d - 1
-    r, c = divmod(idx, 7)
-    x, y = gx + c*(s+gap), gy + r*(s+gap)
-    cls = f"c{d-1}" if d <= len(days) else "cell"
-    svg.append(f'<rect class="{cls}" x="{x}" y="{y}" width="{s}" height="{s}" rx="5" fill="#1b2233"/>')
+start = datetime.date(today.year, today.month, 1).weekday()  # Monday = 0
+for d in range(1, ndays + 1):
+    r, c = divmod(start + d - 1, 7)
+    fill = "#3a8f6a" if d < today.day else "#ff7a45" if d == today.day else "#1b2233"
+    svg.append(f'<rect x="{gx + c*(s+gap)}" y="{gy + r*(s+gap)}" width="{s}" height="{s}" rx="5" fill="{fill}"/>')
 # right side: rotating wireframe globe (fake 3D: meridian ellipses animate their width), India marked
 gcx, gcy, gr, GT, N = 790, 142, 80, 16, 25
 svg.insert(4, '<defs><radialGradient id="gs" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#22304d"/><stop offset="1" stop-color="#0b111d"/></radialGradient></defs>')
@@ -105,7 +73,7 @@ g.append('<circle r="4" fill="#ffb347"><animateMotion dur="9s" repeatCount="inde
 g.append(f'<text x="{gcx}" y="{gcy+gr+34}" text-anchor="middle" class="mono" font-size="11" fill="#5d6880" letter-spacing="3">INDIA · IST</text>')
 svg += g
 svg.append('</g></svg>')
-open(f"{OUT}/calendar.svg", "w").write("".join(svg))
+open(f"{OUT}/calendar-today.svg", "w").write("".join(svg))
 
 # ---------------- 2. terminal card (dark + light) ----------------
 lines = [
