@@ -6,7 +6,7 @@ SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 # ---------------- 1. animated calendar header ----------------
 W, H = 900, 300
-CYCLE = 14.0
+CYCLE = 14.0  # plays once on load: flips Dec 1 to 7, then stays on the last page
 days = list(range(1, 8))  # tear-off pages 1..7
 step = CYCLE / len(days)
 css = [f"""
@@ -30,14 +30,14 @@ for i in range(len(days)):
     t1 = min(t0 + 0.7 / CYCLE * 100, 99)
     css.append(f"@keyframes f{i}{{0%,{t0:.2f}%{{transform:rotateX(0) scaleY(1);opacity:1}}"
                f"{t1:.2f}%{{transform:scaleY(-.15) translateY(-30px);opacity:0}}"
-               f"97%{{transform:scaleY(1);opacity:0}}100%{{transform:scaleY(1);opacity:1}}}}"
-               f".p{i}{{animation:f{i} {CYCLE}s cubic-bezier(.6,0,.4,1) infinite}}")
+               f"100%{{transform:scaleY(-.15) translateY(-30px);opacity:0}}}}"
+               f".p{i}{{animation:f{i} {CYCLE}s cubic-bezier(.6,0,.4,1) 1 forwards}}")
 # grid cells light in sync with the page being shown: cell for day d lights at its slot and stays lit
 for i in range(len(days)):
     t0 = i * step / CYCLE * 100
     css.append(f"@keyframes c{i}{{0%,{max(t0-0.01,0):.2f}%{{fill:#1b2233}}{t0+1:.2f}%{{fill:#ff7a45}}"
-               f"{min(t0+step/CYCLE*100,99):.2f}%{{fill:#ffb347}}97%{{fill:#3a8f6a}}100%{{fill:#1b2233}}}}"
-               f".c{i}{{animation:c{i} {CYCLE}s ease-out infinite}}")
+               f"{min(t0+step/CYCLE*100,99):.2f}%{{fill:#ffb347}}100%{{fill:{'#ff7a45' if i == len(days)-1 else '#3a8f6a'}}}}}"
+               f".c{i}{{animation:c{i} {CYCLE}s ease-out 1 forwards}}")
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="An animated tear-off calendar: one page flips each day while a month grid fills in.">',
        f'<style>{"".join(css)}</style>',
