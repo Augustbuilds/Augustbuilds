@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Today's date in India, a grid of real commits over the last 12 weeks, and a rotating globe marking India." />
+  <img src="./assets/banner.svg" width="100%" alt="Today's date in India, a grid of real commits over the last 12 weeks, and a rotating globe marking India." />
 </p>
 
 <p align="center">

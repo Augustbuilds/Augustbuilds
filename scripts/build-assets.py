@@ -7,7 +7,7 @@ SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 # ---------------- 1. calendar header (static: shows today's date in India) ----------------
 # No flip animation. Rerun this script to move the calendar to the current date (IST).
 import calendar, datetime
-W, H = 900, 300
+W, H = 900, 180  # slim, banner-shaped
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 today = datetime.datetime.now(IST).date()
 if os.environ.get("CAL_DATE"):
@@ -19,24 +19,25 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W
        f'<style>{"".join(css)}</style>',
        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#141b2d"/></linearGradient>',
        '<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2553a"/></linearGradient>',
-       '<clipPath id="r"><rect width="900" height="300" rx="18"/></clipPath></defs>',
-       '<g clip-path="url(#r)"><rect width="900" height="300" fill="url(#bg)"/>']
+       '<clipPath id="r"><rect width="900" height="180" rx="16"/></clipPath></defs>',
+       '<g clip-path="url(#r)"><rect width="900" height="180" fill="url(#bg)"/>']
 ndays = calendar.monthrange(today.year, today.month)[1]
 rib = " ".join(f"{d:02d}" for d in range(1, ndays + 1))
 # tear-off calendar block
-cx, cy, cw, ch = 60, 50, 190, 190
-svg.append(f'<rect x="{cx+6}" y="{cy+10}" width="{cw}" height="{ch}" rx="14" fill="#000" opacity=".35"/>')
+cx, cy, cw, ch = 40, 34, 116, 116
+svg.append(f'<rect x="{cx+6}" y="{cy+10}" width="{cw}" height="{ch}" rx="10" fill="#000" opacity=".35"/>')
 for k in range(3, 0, -1):  # paper stack edges
-    svg.append(f'<rect x="{cx}" y="{cy+k*3}" width="{cw}" height="{ch}" rx="14" fill="#d9dde5" opacity="{0.25+0.2*(3-k)}"/>')
-svg.append(f'<g><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="#f6f7fb"/>'
-           f'<path d="M{cx} {cy+14}a14 14 0 0 1 14-14h{cw-28}a14 14 0 0 1 14 14v34h-{cw}z" fill="url(#hdr)"/>'
-           f'<text x="{cx+cw/2}" y="{cy+32}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" letter-spacing="4">{MON} {today.year}</text>'
-           f'<text x="{cx+cw/2}" y="{cy+138}" text-anchor="middle" font-size="84" font-weight="800" fill="#141b2d">{today.day:02d}</text>'
-           f'<text x="{cx+cw/2}" y="{cy+170}" text-anchor="middle" class="mono" font-size="13" fill="#7b8499" letter-spacing="3">{WD}</text></g>')
-for rx in (cx+50, cx+cw-50):
-    svg.append(f'<rect x="{rx-5}" y="{cy-12}" width="10" height="26" rx="5" fill="#9aa3b5"/>')
-svg.append(f'<text x="300" y="66" font-size="30" font-weight="800" fill="#f0f3f8">Hi, I\'m August<tspan fill="#ff7a45">.</tspan></text>')
-svg.append(f'<text x="300" y="92" font-size="15" fill="#9aa7bd">Founder of innoCrafted · learning apps, APIs, data</text>')
+    svg.append(f'<rect x="{cx}" y="{cy+k*3}" width="{cw}" height="{ch}" rx="10" fill="#d9dde5" opacity="{0.25+0.2*(3-k)}"/>')
+svg.append(f'<g><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="#f6f7fb"/>'
+           f'<path d="M{cx} {cy+10}a10 10 0 0 1 10-10h{cw-20}a10 10 0 0 1 10 10v18h-{cw}z" fill="url(#hdr)"/>'
+           f'<text x="{cx+cw/2}" y="{cy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="3">{MON} {today.year}</text>'
+           f'<text x="{cx+cw/2}" y="{cy+83}" text-anchor="middle" font-size="54" font-weight="800" fill="#141b2d">{today.day:02d}</text>'
+           f'<text x="{cx+cw/2}" y="{cy+105}" text-anchor="middle" class="mono" font-size="10" fill="#7b8499" letter-spacing="3">{WD}</text></g>')
+for rx in (cx+30, cx+cw-30):
+    svg.append(f'<rect x="{rx-4}" y="{cy-9}" width="8" height="18" rx="4" fill="#9aa3b5"/>')
+svg.append(f'<text x="190" y="72" font-size="28" font-weight="800" fill="#f0f3f8">Hi, I\'m August<tspan fill="#ff7a45">.</tspan></text>')
+svg.append(f'<text x="190" y="100" font-size="15" fill="#9aa7bd">Founder of innoCrafted</text>')
+svg.append(f'<text x="190" y="124" class="mono" font-size="12" fill="#6b7790">learning apps · knowledge APIs · market data</text>')
 # real activity: commits per day across all project repos (private ones included, counts only, no names)
 import subprocess, collections, glob
 WEEKS = 12
@@ -51,10 +52,10 @@ for repo in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 end = today + datetime.timedelta(days=6 - today.weekday())          # Sunday of this week
 first = end - datetime.timedelta(days=WEEKS*7 - 1)                   # Monday, WEEKS weeks back
 total = sum(n for d, n in counts.items() if first.isoformat() <= d <= today.isoformat())
-gx, gy, s, gap = 300, 132, 15, 4
-svg.append(f'<text x="{gx}" y="{gy-12}" class="mono" font-size="11" fill="#5d6880" letter-spacing="2">COMMITS · LAST {WEEKS} WEEKS · <tspan fill="#ffb347">{total}</tspan></text>')
+gx, gy, s, gap = 530, 50, 12, 3
+svg.append(f'<text x="{gx}" y="{gy-12}" class="mono" font-size="10" fill="#5d6880" letter-spacing="1.5">COMMITS · {WEEKS} WEEKS · <tspan fill="#ffb347">{total}</tspan></text>')
 for row, lbl in ((0, "M"), (2, "W"), (4, "F")):
-    svg.append(f'<text x="{gx-8}" y="{gy + row*(s+gap) + 11}" text-anchor="end" class="mono" font-size="9" fill="#5d6880">{lbl}</text>')
+    svg.append(f'<text x="{gx-8}" y="{gy + row*(s+gap) + 9}" text-anchor="end" class="mono" font-size="8" fill="#5d6880">{lbl}</text>')
 def shade(n):
     return "#1b2233" if n == 0 else "#2f6b52" if n < 4 else "#3a9d6e" if n < 10 else "#ffb347" if n < 18 else "#ff7a45"
 for w in range(WEEKS):
@@ -65,9 +66,9 @@ for w in range(WEEKS):
         n = counts.get(day.isoformat(), 0)
         x, y = gx + w*(s+gap), gy + dow*(s+gap)
         ring = ' stroke="#ff7a45" stroke-width="1.5"' if day == today else ""
-        svg.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="3.5" fill="{shade(n)}"{ring}><title>{day.isoformat()}: {n} commits</title></rect>')
+        svg.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="2.5" fill="{shade(n)}"{ring}><title>{day.isoformat()}: {n} commits</title></rect>')
 # right side: rotating wireframe globe (fake 3D: meridian ellipses animate their width), India marked
-gcx, gcy, gr, GT, N = 790, 142, 80, 16, 25
+gcx, gcy, gr, GT, N = 812, 82, 52, 16, 25
 svg.insert(4, '<defs><radialGradient id="gs" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#22304d"/><stop offset="1" stop-color="#0b111d"/></radialGradient></defs>')
 g = [f'<g transform="rotate(-18 {gcx} {gcy})">', f'<circle cx="{gcx}" cy="{gcy}" r="{gr}" fill="url(#gs)" stroke="#3b4a6b" stroke-width="1.2"/>']
 for lat in (-60, -30, 0, 30, 60):
@@ -82,17 +83,17 @@ for m in range(6):
 lat = math.radians(21); iy = gcy - gr*math.sin(lat)
 xs = ";".join(f"{gcx + gr*math.cos(lat)*math.sin(2*math.pi*t):.1f}" for t in ts)
 op = ";".join("1" if math.cos(2*math.pi*t) > 0.05 else "0" for t in ts)
-for r_, o_ in ((11, .25), (5, 1)):
+for r_, o_ in ((8, .25), (4, 1)):
     g.append(f'<circle cy="{iy:.1f}" r="{r_}" fill="#ff7a45" opacity="{o_}"><animate attributeName="cx" values="{xs}" dur="{GT}s" repeatCount="indefinite"/>'
              f'<animate attributeName="fill-opacity" values="{op}" dur="{GT}s" repeatCount="indefinite"/></circle>')
 g.append('</g>')
 # tilted orbit with a satellite
-g.append(f'<path id="orb" d="M{gcx-gr-26} {gcy} a{gr+26} {(gr+26)*0.28} -12 1 0 {2*(gr+26)} 0 a{gr+26} {(gr+26)*0.28} -12 1 0 -{2*(gr+26)} 0" fill="none" stroke="#ff7a45" stroke-opacity=".35" stroke-dasharray="3 5"/>')
-g.append('<circle r="4" fill="#ffb347"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle>')
-g.append(f'<text x="{gcx}" y="{gcy+gr+34}" text-anchor="middle" class="mono" font-size="11" fill="#5d6880" letter-spacing="3">INDIA · IST</text>')
+g.append(f'<path id="orb" d="M{gcx-gr-18} {gcy} a{gr+18} {(gr+18)*0.28} -12 1 0 {2*(gr+18)} 0 a{gr+18} {(gr+18)*0.28} -12 1 0 -{2*(gr+18)} 0" fill="none" stroke="#ff7a45" stroke-opacity=".35" stroke-dasharray="3 5"/>')
+g.append('<circle r="3" fill="#ffb347"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle>')
+g.append(f'<text x="{gcx}" y="{gcy+gr+28}" text-anchor="middle" class="mono" font-size="10" fill="#5d6880" letter-spacing="3">INDIA · IST</text>')
 svg += g
 svg.append('</g></svg>')
-open(f"{OUT}/header.svg", "w").write("".join(svg))
+open(f"{OUT}/banner.svg", "w").write("".join(svg))
 
 # ---------------- 2. terminal card (dark + light) ----------------
 lines = [
@@ -161,7 +162,7 @@ css = [f"text{{font-family:{SANS}}}.mono{{font-family:{FONT}}}",
        ".pulse{animation:pulse 3s ease-in-out infinite}"]
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {LHt}" width="{LW}" height="{LHt}" role="img" aria-label="Knowledge loom: scattered facts are captured, sorted onto threads, and woven into innoCrafted products.">',
        '<defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#121a2b"/></linearGradient>'
-       '<clipPath id="lr"><rect width="900" height="300" rx="18"/></clipPath>'
+       '<clipPath id="lr"><rect width="900" height="180" rx="16"/></clipPath>'
        '<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>']
 out.append(f'<style>{"".join(css)}</style><g clip-path="url(#lr)"><rect width="{LW}" height="{LHt}" fill="url(#lb)"/>')
 # stage labels
