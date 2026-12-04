@@ -23,7 +23,6 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W
        '<g clip-path="url(#r)"><rect width="900" height="300" fill="url(#bg)"/>']
 ndays = calendar.monthrange(today.year, today.month)[1]
 rib = " ".join(f"{d:02d}" for d in range(1, ndays + 1))
-svg.append(f'<text x="0" y="292" class="mono" font-size="30" fill="#fff" opacity=".05" letter-spacing="6">{rib}</text>')
 # tear-off calendar block
 cx, cy, cw, ch = 60, 50, 190, 190
 svg.append(f'<rect x="{cx+6}" y="{cy+10}" width="{cw}" height="{ch}" rx="14" fill="#000" opacity=".35"/>')
@@ -37,16 +36,36 @@ svg.append(f'<g><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill=
 for rx in (cx+50, cx+cw-50):
     svg.append(f'<rect x="{rx-5}" y="{cy-12}" width="10" height="26" rx="5" fill="#9aa3b5"/>')
 svg.append(f'<text x="300" y="66" font-size="30" font-weight="800" fill="#f0f3f8">Hi, I\'m August<tspan fill="#ff7a45">.</tspan></text>')
-svg.append(f'<text x="300" y="92" font-size="15" fill="#9aa7bd">Founder of innoCrafted · building from India, one page a day</text>')
-# month grid: past days green, today orange, future dark
-gx, gy, s, gap = 300, 128, 20, 5
-for c, lbl in enumerate("MTWTFSS"):
-    svg.append(f'<text x="{gx+c*(s+gap)+s/2}" y="{gy-6}" text-anchor="middle" class="mono" font-size="10" fill="#5d6880">{lbl}</text>')
-start = datetime.date(today.year, today.month, 1).weekday()  # Monday = 0
-for d in range(1, ndays + 1):
-    r, c = divmod(start + d - 1, 7)
-    fill = "#3a8f6a" if d < today.day else "#ff7a45" if d == today.day else "#1b2233"
-    svg.append(f'<rect x="{gx + c*(s+gap)}" y="{gy + r*(s+gap)}" width="{s}" height="{s}" rx="5" fill="{fill}"/>')
+svg.append(f'<text x="300" y="92" font-size="15" fill="#9aa7bd">Founder of innoCrafted · learning apps, APIs, data</text>')
+# real activity: commits per day across all project repos (private ones included, counts only, no names)
+import subprocess, collections, glob
+WEEKS = 12
+counts = collections.Counter()
+for repo in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "*", ".git")):
+    try:
+        out = subprocess.run(["git", "-C", os.path.dirname(repo), "log", "HEAD", f"--since={WEEKS*7+7} days ago",
+                              "--author=srbhkrsngh24", "--format=%ad", "--date=short"], capture_output=True, text=True).stdout
+    except OSError:
+        continue
+    counts.update(l for l in out.split() if l)
+end = today + datetime.timedelta(days=6 - today.weekday())          # Sunday of this week
+first = end - datetime.timedelta(days=WEEKS*7 - 1)                   # Monday, WEEKS weeks back
+total = sum(n for d, n in counts.items() if first.isoformat() <= d <= today.isoformat())
+gx, gy, s, gap = 300, 132, 15, 4
+svg.append(f'<text x="{gx}" y="{gy-12}" class="mono" font-size="11" fill="#5d6880" letter-spacing="2">COMMITS · LAST {WEEKS} WEEKS · <tspan fill="#ffb347">{total}</tspan></text>')
+for row, lbl in ((0, "M"), (2, "W"), (4, "F")):
+    svg.append(f'<text x="{gx-8}" y="{gy + row*(s+gap) + 11}" text-anchor="end" class="mono" font-size="9" fill="#5d6880">{lbl}</text>')
+def shade(n):
+    return "#1b2233" if n == 0 else "#2f6b52" if n < 4 else "#3a9d6e" if n < 10 else "#ffb347" if n < 18 else "#ff7a45"
+for w in range(WEEKS):
+    for dow in range(7):
+        day = first + datetime.timedelta(days=w*7 + dow)
+        if day > today:
+            continue
+        n = counts.get(day.isoformat(), 0)
+        x, y = gx + w*(s+gap), gy + dow*(s+gap)
+        ring = ' stroke="#ff7a45" stroke-width="1.5"' if day == today else ""
+        svg.append(f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="3.5" fill="{shade(n)}"{ring}><title>{day.isoformat()}: {n} commits</title></rect>')
 # right side: rotating wireframe globe (fake 3D: meridian ellipses animate their width), India marked
 gcx, gcy, gr, GT, N = 790, 142, 80, 16, 25
 svg.insert(4, '<defs><radialGradient id="gs" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#22304d"/><stop offset="1" stop-color="#0b111d"/></radialGradient></defs>')
@@ -73,7 +92,7 @@ g.append('<circle r="4" fill="#ffb347"><animateMotion dur="9s" repeatCount="inde
 g.append(f'<text x="{gcx}" y="{gcy+gr+34}" text-anchor="middle" class="mono" font-size="11" fill="#5d6880" letter-spacing="3">INDIA · IST</text>')
 svg += g
 svg.append('</g></svg>')
-open(f"{OUT}/calendar-today.svg", "w").write("".join(svg))
+open(f"{OUT}/header.svg", "w").write("".join(svg))
 
 # ---------------- 2. terminal card (dark + light) ----------------
 lines = [
