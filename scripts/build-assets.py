@@ -5,7 +5,7 @@ FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 # ---------------- 1. calendar header (static: shows today's date in India) ----------------
-# No flip animation. Rerun this script to move the calendar to the current date (IST).
+# No flip animation. .github/workflows/daily-banner.yml reruns this every day just after midnight IST.
 import calendar, datetime
 W, H = 900, 180  # slim, banner-shaped
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -49,6 +49,14 @@ for repo in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
     except OSError:
         continue
     counts.update(l for l in out.split() if l)
+# The daily GitHub Action can't see the private repos, so it reuses the last counts saved from this Mac.
+import json
+CACHE = os.path.join(OUT, "activity.json")
+if counts:
+    with open(CACHE, "w") as f:
+        json.dump(dict(sorted(counts.items())), f, indent=0)
+elif os.path.exists(CACHE):
+    counts.update(json.load(open(CACHE)))
 end = today + datetime.timedelta(days=6 - today.weekday())          # Sunday of this week
 first = end - datetime.timedelta(days=WEEKS*7 - 1)                   # Monday, WEEKS weeks back
 total = sum(n for d, n in counts.items() if first.isoformat() <= d <= today.isoformat())
