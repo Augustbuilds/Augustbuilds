@@ -42,7 +42,8 @@ svg.append(f'<text x="190" y="124" class="mono" font-size="12" fill="#6b7790">le
 import subprocess, collections, glob
 WEEKS = 12
 counts = collections.Counter()
-for repo in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "*", ".git")):
+LOCAL_REPOS = [] if os.environ.get("GITHUB_ACTIONS") else glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "*", ".git"))
+for repo in LOCAL_REPOS:
     try:
         out = subprocess.run(["git", "-C", os.path.dirname(repo), "log", "HEAD", f"--since={WEEKS*7+7} days ago",
                               "--author=srbhkrsngh24", "--format=%ad", "--date=short"], capture_output=True, text=True).stdout
