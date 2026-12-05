@@ -103,6 +103,14 @@ g.append(f'<text x="{gcx}" y="{gcy+gr+28}" text-anchor="middle" class="mono" fon
 svg += g
 svg.append('</g></svg>')
 open(f"{OUT}/banner.svg", "w").write("".join(svg))
+# GitHub caches README images, so point the README at a new URL each day.
+import re
+README = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "README.md")
+if os.path.exists(README):
+    txt = open(README).read()
+    new = re.sub(r'\./assets/banner\.svg(\?d=[0-9-]+)?"', f'./assets/banner.svg?d={today.isoformat()}"', txt)
+    if new != txt:
+        open(README, "w").write(new)
 
 # ---------------- 2. terminal card (dark + light) ----------------
 lines = [
