@@ -7,7 +7,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-      <img src="./assets/terminal-dark.svg" width="100%" alt="Terminal: whoami prints August, founder of innoCrafted in India. ls ~/building lists iBeWonder, KnowledgeRepository and WideLensStocks. ls ~/labs lists Draftmorrow, innSwitcher, Reposect and InnoDesign." />
+      <img src="./assets/terminal-dark.svg" width="100%" alt="Terminal: whoami prints August, founder of innoCrafted in India. ls ~/building lists iBeWonder, KnowledgeRepository and WideLensStocks. ls ~/open-source lists innocrafted-codes. Products: InnoDesign and Reposect. innoLabs: Draftmorrow and innSwitcher." />
     </picture>
   </a>
 </p>

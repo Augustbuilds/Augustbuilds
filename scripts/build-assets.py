@@ -37,7 +37,7 @@ for rx in (cx+30, cx+cw-30):
     svg.append(f'<rect x="{rx-4}" y="{cy-9}" width="8" height="18" rx="4" fill="#9aa3b5"/>')
 svg.append(f'<text x="190" y="72" font-size="28" font-weight="800" fill="#f0f3f8">Hi, I\'m August<tspan fill="#ff7a45">.</tspan></text>')
 svg.append(f'<text x="190" y="100" font-size="15" fill="#9aa7bd">Founder of innoCrafted</text>')
-svg.append(f'<text x="190" y="124" class="mono" font-size="12" fill="#6b7790">learning apps · knowledge APIs · market data</text>')
+svg.append(f'<text x="190" y="124" class="mono" font-size="12" fill="#6b7790">datasets · knowledge · open source</text>')
 # real activity: commits per day across all project repos (private ones included, counts only, no names)
 import subprocess, collections, glob
 WEEKS = 12
@@ -120,10 +120,12 @@ lines = [
     ("out", [("iBeWonder/          ", "a"), ("learning app · iOS + Android   ", "dim"), ("● final testing", "ok")]),
     ("out", [("KnowledgeRepository/", "a"), (" structured-knowledge API      ", "dim"), ("● in development", "warn")]),
     ("out", [("WideLensStocks/     ", "a"), ("Asian stock media + datasets   ", "dim"), ("● private preview", "warn")]),
-    ("cmd", "ls ~/labs"),
-    ("out", [("Draftmorrow  innSwitcher  Reposect  InnoDesign", "b")]),
+    ("cmd", "ls ~/open-source"),
+    ("out", [("innocrafted-codes/  ", "a"), ("design skills · MIT licence    ", "dim"), ("● live", "ok")]),
+    ("cmd", "ls ~/products ~/innolabs"),
+    ("out", [("InnoDesign  Reposect", "b"), ("   ·   ", "dim"), ("Draftmorrow  innSwitcher", "b"), ("  (Mac · Windows)", "dim")]),
     ("cmd", "cat stack.txt"),
-    ("out", [("Flutter · Dart · Supabase · Cloudflare Workers · JS · Python", "dim")]),
+    ("out", [("Flutter · Supabase · Cloudflare Workers · Three.js · WebGL · Python", "dim")]),
     ("cmd", "open innocrafted.com"),
 ]
 themes = {
@@ -139,7 +141,7 @@ for name, t in themes.items():
            "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}",
            ".l{opacity:0;animation:show .01s forwards}",
            ".cur{animation:blink 1s step-end infinite}"]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {TH}" width="{TW}" height="{TH}" role="img" aria-label="Terminal: August, founder of innoCrafted. Building iBeWonder, KnowledgeRepository and WideLensStocks.">']
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {TH}" width="{TW}" height="{TH}" role="img" aria-label="Terminal: August, founder of innoCrafted. Building iBeWonder, KnowledgeRepository and WideLensStocks. Open source: innocrafted codes.">']
     body = []
     t_acc = 0.3
     for i, (kind, val) in enumerate(lines):
