@@ -121,7 +121,7 @@ lines = [
     ("out", [("KnowledgeRepository/", "a"), (" structured-knowledge API      ", "dim"), ("● in development", "warn")]),
     ("out", [("WideLensStocks/     ", "a"), ("Asian stock media + datasets   ", "dim"), ("● private preview", "warn")]),
     ("cmd", "ls ~/open-source"),
-    ("out", [("woodcut-worlds/ …  ", "a"), ("9 designs + render · MIT       ", "dim"), ("● live", "ok")]),
+    ("out", [("9 design repos/     ", "a"), ("+ innocrafted-render · MIT     ", "dim"), ("● live", "ok")]),
     ("cmd", "ls ~/products ~/innolabs"),
     ("out", [("InnoDesign  Reposect", "b"), ("   ·   ", "dim"), ("Draftmorrow  innSwitcher", "b"), ("  (Mac · Windows)", "dim")]),
     ("cmd", "cat stack.txt"),
@@ -141,7 +141,7 @@ for name, t in themes.items():
            "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}",
            ".l{opacity:0;animation:show .01s forwards}",
            ".cur{animation:blink 1s step-end infinite}"]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {TH}" width="{TW}" height="{TH}" role="img" aria-label="Terminal: August, founder of innoCrafted. Building iBeWonder, KnowledgeRepository and WideLensStocks. Open source: innocrafted codes.">']
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {TH}" width="{TW}" height="{TH}" role="img" aria-label="Terminal: August, founder of innoCrafted. Building iBeWonder, KnowledgeRepository and WideLensStocks. Open source: nine design repositories and innocrafted-render.">']
     body = []
     t_acc = 0.3
     for i, (kind, val) in enumerate(lines):
