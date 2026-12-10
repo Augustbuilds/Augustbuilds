@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg?d=2026-12-10" width="100%" alt="Today's date in India, a grid of real commits over the last 12 weeks, and a rotating globe marking India." />
+  <img src="./assets/banner.svg?d=2026-12-11" width="100%" alt="Today's date in India, a grid of real commits over the last 12 weeks, and a rotating globe marking India." />
 </p>
 
 <p align="center">
@@ -15,10 +15,24 @@
 ### 🖋️ Open source: innocrafted codes
 
 <p align="center">
-  <a href="https://codes.innocrafted.com"><img src="https://raw.githubusercontent.com/Augustian24/innocrafted-codes/main/media/gallery.webp" width="100%" alt="Covers from the innocrafted codes design skills" /></a>
+  <a href="https://codes.innocrafted.com"><img src="./assets/designs.webp" width="100%" alt="Covers from innocrafted codes designs" /></a>
 </p>
 
-**[innocrafted codes](https://github.com/Augustian24/innocrafted-codes)** is where I share design skills for making films, games and illustrations with code: Woodcut Worlds, Impossible Instruments, Pencil Films, Pocket Breaker, Skyfire and more. Each one is a `SKILL.md` for your coding assistant, branded JSON prompts for any AI, and examples you can watch, copy and play. MIT licensed. **[Open the gallery →](https://codes.innocrafted.com)**
+**[innocrafted codes](https://codes.innocrafted.com)** is where I publish designs made with code: films, games, prints and templates. Each one is its own open-source repository with a `SKILL.md` for your coding assistant, branded JSON prompts for any AI, and examples you can watch, copy and play. MIT licensed. **[Open the gallery →](https://codes.innocrafted.com)**
+
+<p align="center">
+  <a href="https://github.com/Augustian24/woodcut-worlds">Woodcut Worlds</a> ·
+  <a href="https://github.com/Augustian24/impossible-instruments">Impossible Instruments</a> ·
+  <a href="https://github.com/Augustian24/maths-in-motion">Maths in Motion</a> ·
+  <a href="https://github.com/Augustian24/pencil-films">Pencil Films</a> ·
+  <a href="https://github.com/Augustian24/pocket-breaker">Pocket Breaker</a> ·
+  <a href="https://github.com/Augustian24/skyfire">Skyfire</a> ·
+  <a href="https://github.com/Augustian24/skyfire-afterglow">Skyfire: Afterglow</a> ·
+  <a href="https://github.com/Augustian24/stickman-faces">Stickman Faces</a> ·
+  <a href="https://github.com/Augustian24/lamplight">Lamplight</a>
+  <br/>
+  Render any of them to video on your own machine with <a href="https://github.com/Augustian24/innocrafted-render">innocrafted-render</a>.
+</p>
 
 ### 📌 Building at innoCrafted
 
@@ -63,7 +77,7 @@
   <a href="https://innocrafted.com/products/innswitcher">innSwitcher</a>
   · and <a href="https://innocrafted.com/products/reposect">Reposect</a> for security checks on the web
   <br/>
-  Products stay private while they are built. Open-source work lives in <a href="https://github.com/Augustian24/innocrafted-codes">innocrafted codes</a>.
+  Products stay private while they are built. Open-source designs live at <a href="https://codes.innocrafted.com">innocrafted codes</a>.
   <br/><br/>
   📫 <a href="mailto:hello@innocrafted.com">hello@innocrafted.com</a> · 🌐 <a href="https://innocrafted.com">innocrafted.com</a>
 </p>

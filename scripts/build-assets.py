@@ -121,7 +121,7 @@ lines = [
     ("out", [("KnowledgeRepository/", "a"), (" structured-knowledge API      ", "dim"), ("● in development", "warn")]),
     ("out", [("WideLensStocks/     ", "a"), ("Asian stock media + datasets   ", "dim"), ("● private preview", "warn")]),
     ("cmd", "ls ~/open-source"),
-    ("out", [("innocrafted-codes/  ", "a"), ("design skills · MIT licence    ", "dim"), ("● live", "ok")]),
+    ("out", [("woodcut-worlds/ …  ", "a"), ("9 designs + render · MIT       ", "dim"), ("● live", "ok")]),
     ("cmd", "ls ~/products ~/innolabs"),
     ("out", [("InnoDesign  Reposect", "b"), ("   ·   ", "dim"), ("Draftmorrow  innSwitcher", "b"), ("  (Mac · Windows)", "dim")]),
     ("cmd", "cat stack.txt"),
