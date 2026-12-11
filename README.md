@@ -21,17 +21,17 @@
 **[innocrafted codes](https://codes.innocrafted.com)** is where I publish designs made with code: films, games, prints and templates. Each one is its own open-source repository with a `SKILL.md` for your coding assistant, branded JSON prompts for any AI, and examples you can watch, copy and play. MIT licensed. **[Open the gallery →](https://codes.innocrafted.com)**
 
 <p align="center">
-  <a href="https://github.com/Augustian24/woodcut-worlds">Woodcut Worlds</a> ·
-  <a href="https://github.com/Augustian24/impossible-instruments">Impossible Instruments</a> ·
-  <a href="https://github.com/Augustian24/maths-in-motion">Maths in Motion</a> ·
-  <a href="https://github.com/Augustian24/pencil-films">Pencil Films</a> ·
-  <a href="https://github.com/Augustian24/pocket-breaker">Pocket Breaker</a> ·
-  <a href="https://github.com/Augustian24/skyfire">Skyfire</a> ·
-  <a href="https://github.com/Augustian24/skyfire-afterglow">Skyfire: Afterglow</a> ·
-  <a href="https://github.com/Augustian24/stickman-faces">Stickman Faces</a> ·
-  <a href="https://github.com/Augustian24/lamplight">Lamplight</a>
+  <a href="https://github.com/Augustbuilds/woodcut-worlds">Woodcut Worlds</a> ·
+  <a href="https://github.com/Augustbuilds/impossible-instruments">Impossible Instruments</a> ·
+  <a href="https://github.com/Augustbuilds/maths-in-motion">Maths in Motion</a> ·
+  <a href="https://github.com/Augustbuilds/pencil-films">Pencil Films</a> ·
+  <a href="https://github.com/Augustbuilds/pocket-breaker">Pocket Breaker</a> ·
+  <a href="https://github.com/Augustbuilds/skyfire">Skyfire</a> ·
+  <a href="https://github.com/Augustbuilds/skyfire-afterglow">Skyfire: Afterglow</a> ·
+  <a href="https://github.com/Augustbuilds/stickman-faces">Stickman Faces</a> ·
+  <a href="https://github.com/Augustbuilds/lamplight">Lamplight</a>
   <br/>
-  Render any of them to video on your own machine with <a href="https://github.com/Augustian24/innocrafted-render">innocrafted-render</a>.
+  Render any of them to video on your own machine with <a href="https://github.com/Augustbuilds/innocrafted-render">innocrafted-render</a>.
 </p>
 
 ### 📌 Building at innoCrafted
